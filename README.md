@@ -71,7 +71,8 @@ The same fingerprint was sent to Tenstorrent on 19 November 2026, with the propo
 
 ```sh
 # 1. Model check (any machine with gcc), about one second
-cd model && gcc -O2 -o verif_modele verif_modele.c fma_ref.c -lm && ./verif_modele 20000000
+cd model && gcc -O2 -o verif_modele verif_modele.c fma_ref.c -lm
+./verif_modele 20000000
 
 # 2. Full pipeline: positive control, coefficient fitting and bit-exact polishing,
 #    exhaustive check of 2.1 billion inputs on both models, negative control.
@@ -81,7 +82,8 @@ cd model && gcc -O2 -o verif_modele verif_modele.c fma_ref.c -lm && ./verif_mode
 cd ../erf && python3 erf_tt.py --minutes 40
 
 # 3. Wormhole with its true reciprocal (gcc + OpenMP): control in a few seconds,
-#    exhaustive run of the 6 cases in about 25 minutes on 2 cores. ./wh_recip 97 samples every 97th input.
+#    exhaustive run of the 6 cases in about 25 minutes on 2 cores
+#    (./wh_recip 97 samples every 97th input).
 cd ../model && gcc -O2 -o ctrl_recip ctrl_recip.c -lm && ./ctrl_recip
 gcc -O3 -march=native -fopenmp -o wh_recip wh_recip.c -lm && ./wh_recip 1
 ```
@@ -94,16 +96,14 @@ Pull request [tenstorrent/tt-metal#66809](https://github.com/tenstorrent/tt-meta
 
 ## Layout
 
-```
-model/fma_ref.c        Tenstorrent's reference SFPMAD models (tt-isa-documentation, Apache-2.0, unchanged)
-model/sfpu_model.h     bit-exact C/CUDA port: SFPMAD (Blackhole, Wormhole), SFPARECIP, erf evaluation, ULP metric
-model/verif_modele.c   port vs reference on 20 million random triples
-model/wh_recip.c       exhaustive check with the true Wormhole reciprocal (designs.h: coefficients)
-model/ctrl_recip.c     control of the modelled Wormhole reciprocal against 1/x
-erf/erf_tt.py          full pipeline (control, search and polishing, exhaustive check)
-results/               reference run: log, JSON results, coefficient file; wormhole_vraie_reciproque.txt
-SHA256SUMS             fingerprints of every file
-```
+- `model/fma_ref.c`: Tenstorrent's reference SFPMAD models (tt-isa-documentation, Apache-2.0, unchanged)
+- `model/sfpu_model.h`: bit-exact C/CUDA port: SFPMAD (Blackhole, Wormhole), SFPARECIP, erf evaluation, ULP metric
+- `model/verif_modele.c`: port vs reference on 20 million random triples
+- `model/wh_recip.c`: exhaustive check with the true Wormhole reciprocal (designs.h: coefficients)
+- `model/ctrl_recip.c`: control of the modelled Wormhole reciprocal against 1/x
+- `erf/erf_tt.py`: full pipeline (control, search and polishing, exhaustive check)
+- `results/`: reference run: log, JSON results, coefficient file; wormhole_vraie_reciproque.txt
+- `SHA256SUMS`: fingerprints of every file
 
 See also [exact-exp32](https://github.com/Maher75017/exact-exp32): correctly rounded exponentials checked on all 2^32 inputs, with the same method.
 
