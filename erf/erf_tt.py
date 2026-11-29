@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# SPDX-License-Identifier: Apache-2.0 — (c) 2026 Maher El Hmissi ; the embedded SFPU model is a port of tt-isa-documentation (c) Tenstorrent AI ULC, Apache-2.0
+# SPDX-License-Identifier: Apache-2.0 — (c) 2026 Maher EL HMISSI ; the embedded SFPU model is a port of tt-isa-documentation (c) Tenstorrent AI ULC, Apache-2.0
 """
 erf_tt.py — Test décisif « prime Tenstorrent » : erf float32 sur le SFPU (Blackhole / Wormhole).
 

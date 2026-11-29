@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "tt-erf-fp32: FP32 erf for the Tenstorrent SFPU, at most 1 ULP on every input"
 authors:
-  - family-names: "El Hmissi"
+  - family-names: "EL HMISSI"
     given-names: "Maher"
 version: "1.0.0"
 doi: "10.5281/zenodo.24485626"

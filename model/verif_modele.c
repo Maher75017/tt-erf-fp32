@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// (c) 2026 Maher El Hmissi
+// (c) 2026 Maher EL HMISSI
 // Vérifie que le modèle SFPMAD (sfpu_model.h) reproduit bit à bit le modèle de référence de Tenstorrent
 // (fma_ref.c, tiré de tt-isa-documentation/Miscellaneous/FMA/fma.c, Apache-2.0), Blackhole et Wormhole.
 // Opérandes : bits tirés au hasard (xorshift), avec une part d'exposants proches pour exercer les annulations.

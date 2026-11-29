@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Port of tt-isa-documentation/Miscellaneous/FMA/fma.c (SFPMAD, Blackhole and Wormhole) and of the SFPARECIP
 // description in tt-isa-documentation, (c) Tenstorrent AI ULC, Apache-2.0.
-// Modifications (C/CUDA port, erf evaluation, ULP metric): (c) 2026 Maher El Hmissi, Apache-2.0.
+// Modifications (C/CUDA port, erf evaluation, ULP metric): (c) 2026 Maher EL HMISSI, Apache-2.0.
 // Modèle bit-exact de l'arithmétique SFPU Tenstorrent (portage de tt-isa-documentation/Miscellaneous/FMA/fma.c
 // et de SFPARECIP.md), utilisable en C (gcc) et en CUDA (nvcc).
 #pragma once
